@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Navigation Analytics Dashboard</h1>
+<div class="metric"><b>{{ total_visits }}</b><br>Total page visits</div>
+<div class="metric"><b>{{ unique_visitors }}</b><br>Unique sessions</div>
+<h2>Most visited pages</h2><table><tr><th>Page</th><th>Visits</th></tr>
+{% for item in popular_pages %}<tr><td>{{ item.page_name }}</td><td>{{ item.total }}</td></tr>{% empty %}<tr><td colspan="2">No visits recorded yet.</td></tr>{% endfor %}</table>
+<h2>Common navigation paths</h2><table><tr><th>From</th><th>To</th><th>Count</th></tr>
+{% for item in top_transitions %}<tr><td>{{ item.from_page }}</td><td>{{ item.to_page }}</td><td>{{ item.total }}</td></tr>{% empty %}<tr><td colspan="3">Visit multiple pages to generate navigation paths.</td></tr>{% endfor %}</table>
+{% endblock %}
